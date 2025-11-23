@@ -1,0 +1,160 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        EnemyStats enemy = new EnemyStats(150, 1.5f, 20);
+        enemy.TakeDamage(50);
+        Console.WriteLine("Enemy dead? " + enemy.IsDead());
+
+        TowerStats tower = new TowerStats(4, 20, 0.8f);
+        tower.Upgrade(1.2f);
+        Console.WriteLine("Tower new damage: " + tower.Damage);
+
+        PlayerProfile profile = new PlayerProfile("Alex", 2000, 5);
+        profile.RegisterGame(true, 2500);
+        Console.WriteLine("Best score: " + profile.BestScore);
+    }
+}
+public class EnemyStats
+{
+    private float health;
+    private float speed;
+    private int reward;
+
+    public float Health
+    {
+        get => health;
+        set => health = value > 0 ? value : 0;
+    }
+
+    public float Speed
+    {
+        get => speed;
+        set => speed = value > 0 ? value : 0;
+    }
+
+    public int Reward
+    {
+        get => reward;
+        set => reward = value >= 0 ? value : 0;
+    }
+
+    public EnemyStats()
+        : this(100, 2f, 10) { }
+
+    public EnemyStats(float h, float s, int r)
+    {
+        Health = h;
+        Speed = s;
+        Reward = r;
+    }
+
+    public void TakeDamage(float dmg)
+    {
+        Health -= dmg;
+    }
+
+    public bool IsDead() => Health <= 0;
+}
+public class TowerStats
+{
+    private float range;
+    private float damage;
+    private float fireRate;
+
+    public float Range
+    {
+        get => range;
+        set => range = value > 0 ? value : 0;
+    }
+
+    public float Damage
+    {
+        get => damage;
+        set => damage = value > 0 ? value : 0;
+    }
+
+    public float FireRate
+    {
+        get => fireRate;
+        set => fireRate = value > 0 ? value : 0;
+    }
+
+    public TowerStats()
+        : this(3f, 10f, 1f) { }
+
+    public TowerStats(float r, float d, float f)
+    {
+        Range = r;
+        Damage = d;
+        FireRate = f;
+    }
+
+    public void Upgrade(float multiplier)
+    {
+        Damage *= multiplier;
+        Range *= 1.1f;
+        FireRate *= 0.9f;
+    }
+}
+public class PlayerProfile
+{
+    private string playerName;
+    private int bestScore;
+    private int gamesPlayed;
+
+    public string PlayerName
+    {
+        get => playerName;
+        set => playerName = value ?? "Player";
+    }
+
+    public int BestScore
+    {
+        get => bestScore;
+        set => bestScore = value >= 0 ? value : 0;
+    }
+
+    public int GamesPlayed
+    {
+        get => gamesPlayed;
+        set => gamesPlayed = value >= 0 ? value : 0;
+    }
+
+    public PlayerProfile()
+        : this("Player", 0, 0) { }
+
+    public PlayerProfile(string name, int score, int games)
+    {
+        PlayerName = name;
+        BestScore = score;
+        GamesPlayed = games;
+    }
+
+    public void RegisterGame(bool newRecord, int score)
+    {
+        GamesPlayed++;
+        if (newRecord) BestScore = score;
+    }
+}
+//1.EnemyStats
+
+//2.TowerStats
+
+//3.PlayerProfile
+
+//4.ProjectileData
+
+//5.WaveConfig
+
+//6.UpgradeInfo
+
+//7.DamageCalculator
+
+//8.AudioSettings
+
+//9.SaveSystem
+
+//10.GameSettings
